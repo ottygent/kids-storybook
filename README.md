@@ -1,38 +1,41 @@
-# Wonder Pages — Interactive AI Story Books for Kids
+# Wonder Pages — Interactive Story Books for Kids
 
-A playful Next.js app that generates short interactive storybooks for kids. Parents can enter a hero, story world, friendly companion, and lesson. The app calls Google Vertex AI / Gemini with an API key, then renders each page with colorful HTML/CSS illustrations and choose-your-path buttons.
+A playful static Next.js app for short interactive storybooks. Parents can enter a hero, story world, friendly companion, and lesson. The app renders a gentle four-page adventure with colorful HTML/CSS illustrations and choose-your-path buttons.
+
+## Live deployment
+
+This project is configured for GitHub Pages static hosting:
+
+- Static export with `output: "export"`
+- GitHub Pages base path: `/kids-storybook`
+- GitHub Actions deploys the generated `out/` directory
+
+Expected live URL after deployment:
+
+```text
+https://ottygent.github.io/kids-storybook/
+```
 
 ## Features
 
 - Next.js App Router + TypeScript
-- Kid-safe story prompt with simple language and positive choices
-- Server-side API route so the AI key is never exposed to the browser
-- Uses `VERTEX_AI_API_KEY`, `GEMINI_API_KEY`, or `GOOGLE_API_KEY`
-- Local fallback story when no key is configured
+- Static GitHub Pages compatible export
+- Kid-friendly story prompt fields and positive choices
+- Local generated demo story, no backend required
 - Responsive HTML/CSS picture-book scenes
+
+## Static hosting note
+
+GitHub Pages cannot run a private server-side API route or safely store a Vertex/Gemini key. This deployed version is a static interactive demo. To use a real Vertex AI / Gemini API key, deploy the same UI to a server-capable platform such as Vercel, Netlify Functions, Cloud Run, or a Next.js Node server and add a server-side generation route.
 
 ## Setup
 
 ```bash
 pnpm install
-cp .env.example .env.local
-# edit .env.local and add your key
 pnpm dev
 ```
 
 Open http://localhost:3000.
-
-## Vertex AI / Gemini key
-
-Create `.env.local`:
-
-```bash
-VERTEX_AI_API_KEY=your_google_ai_or_vertex_key_here
-# Optional; defaults to gemini-2.5-flash
-VERTEX_AI_MODEL=gemini-2.5-flash
-```
-
-The API route is `src/app/api/story/route.ts`. It uses the Gemini `generateContent` REST endpoint with JSON-mode output. If the key is missing or the provider fails, the app returns a built-in demo story so the UI still works.
 
 ## Scripts
 
@@ -42,10 +45,16 @@ pnpm build
 pnpm dev
 ```
 
+For local GitHub Pages export checks:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/kids-storybook pnpm build
+```
+
 ## Project structure
 
 - `src/app/page.tsx` — home page
 - `src/components/storybook-app.tsx` — interactive storybook UI
-- `src/app/api/story/route.ts` — Vertex AI / Gemini generation endpoint
-- `src/lib/story.ts` — story types, validation, and fallback data
+- `src/lib/story.ts` — story types, normalization, and local story generation
 - `src/app/globals.css` — responsive design and HTML/CSS illustrations
+- `.github/workflows/deploy.yml` — GitHub Pages deployment workflow

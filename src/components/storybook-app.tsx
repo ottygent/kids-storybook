@@ -28,29 +28,17 @@ export function StorybookApp() {
   const currentPage = story.pages[page];
   const progress = useMemo(() => `${page + 1} / ${story.pages.length}`, [page, story.pages.length]);
 
-  async function generateStory(event: FormEvent<HTMLFormElement>) {
+  function generateStory(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("loading");
     setPath([]);
     setPage(0);
 
-    try {
-      const response = await fetch("/api/story", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const payload = (await response.json()) as { story?: StoryBook; source?: string; note?: string; error?: string };
-      if (!response.ok || !payload.story) throw new Error(payload.error ?? "Story generation failed");
-      setStory(payload.story);
-      setSource(payload.source ?? "vertex-ai");
+    window.setTimeout(() => {
+      setStory(fallbackStory(sanitizeStoryRequest(form)));
+      setSource("github-pages-demo");
       setStatus("ready");
-    } catch (error) {
-      console.error(error);
-      setStory(fallbackStory(form));
-      setSource("local-demo");
-      setStatus("error");
-    }
+    }, 450);
   }
 
   function choose(choice: string) {
@@ -74,14 +62,15 @@ export function StorybookApp() {
           <p className="eyebrow">Interactive AI Story Studio</p>
           <h1>Make magical story books for kids, with illustrated pages and choices.</h1>
           <p className="hero-text">
-            Type a hero, pick a world, and let Vertex AI / Gemini draft a gentle four-page adventure. The app turns each
+            Type a hero, pick a world, and watch the static demo draft a gentle four-page adventure. The app turns each
             page into a colorful HTML/CSS illustration so kids can read, choose, and replay.
           </p>
           <div className="hero-badges" aria-label="App highlights">
             <span>Next.js</span>
-            <span>Vertex AI API key</span>
+            <span>Static GitHub Pages</span>
             <span>Kid-safe prompts</span>
             <span>HTML/CSS art</span>
+            <span>API-ready source</span>
           </div>
         </div>
 
@@ -116,7 +105,7 @@ export function StorybookApp() {
             {status === "loading" ? "Writing story…" : "Generate story book"}
           </button>
           <p className="form-note">
-            API status: <strong>{source === "vertex-ai" ? "Vertex AI generated" : "local demo fallback"}</strong>
+            Static status: <strong>{source === "github-pages-demo" ? "custom story generated" : "demo story ready"}</strong>
           </p>
         </form>
       </section>

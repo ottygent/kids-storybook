@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Wonder Pages | AI Story Books for Kids",
-  description: "Interactive kids storybook generator built with Next.js, Vertex AI, and playful HTML/CSS illustrations.",
+  description: "Interactive kids storybook generator built with Next.js and playful HTML/CSS illustrations for GitHub Pages.",
 };
 
 export default function RootLayout({
